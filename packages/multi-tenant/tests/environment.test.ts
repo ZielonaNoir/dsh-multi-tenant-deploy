@@ -177,13 +177,13 @@ test('idle sweep stops only positively idle environments and Enter resumes the s
   const f = fixture({
     isIdle,
     inspectAllocation: vi.fn(async intent => view(intent, state)),
-    stop: vi.fn(async ref => {
+    stop: vi.fn(async (ref: EnvironmentRef) => {
       state = 'Stopped'
-      return { view: view(ref, state), effect: 'accepted' }
+      return { view: view(ref, state), effect: 'accepted' as const }
     }),
-    start: vi.fn(async ref => {
+    start: vi.fn(async (ref: EnvironmentRef) => {
       state = 'Ready'
-      return { view: view(ref, state), effect: 'accepted' }
+      return { view: view(ref, state), effect: 'accepted' as const }
     }),
   })
   await api(f)
