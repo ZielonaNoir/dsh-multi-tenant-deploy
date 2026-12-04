@@ -4,6 +4,8 @@ This source snapshot extends [GuoMonth/dsh-multi-tenant](https://github.com/GuoM
 
 Use the [installation guide](docs/en/installation.md) for the OIDC client, HTTPS ingress, wildcard DNS and persistent storage. Provision the deployment's inputs outside the checkout. For a private acceptance environment, use the [upstream Dex and browser fixtures](integration/e2e/README.md) on a dedicated test cluster.
 
+The upstream `v0.12.0-rc.2` package uses the chart embedded in that release and pairs with the `v0.5.0-rc.3` workload image. Its workload contains DSH `0.2.2-rc.3`. The source in this repository uses a newer platform configuration contract. Build it with its bundled chart and connector. Keep the release image and release chart paired when running the upstream baseline.
+
 ## Lifecycle changes
 
 - **Enter / create** resumes a verified stopped environment on its original storage. The existing binding journal and operation guard prevent concurrent or uncertain mutations from starting a replacement.
