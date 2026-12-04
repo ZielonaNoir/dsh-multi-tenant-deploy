@@ -1,0 +1,20 @@
+{
+  "runtime": {
+    "modulePath": "/app/node_modules/dsh-multi-tenant/dist/kubernetes-reference.mjs",
+    "options": {
+    "kubernetes": {"server":"https://kubernetes.default.svc","caFile":"/var/run/secrets/kubernetes.io/serviceaccount/ca.crt","tokenFile":"/var/run/secrets/kubernetes.io/serviceaccount/token"},
+    "namespacePrefix":"dsh-user",
+    "domain":"environments.example.test",
+    "image":"local/dsh@sha256:REPLACE_WITH_REVIEWED_WORKLOAD_DIGEST",
+    "storage":{"size":"10Gi","storageClassName":"local-path"},
+    "resources":{"requests":{"cpu":"100m","memory":"512Mi"},"limits":{"cpu":"2","memory":"2Gi"}},
+    "platformNamespace":"dsh-platform"
+    }
+  },
+  "stateFile":"/private/state.sqlite",
+  "adminSocket":"/private/admin.sock",
+  "oidc":{"issuer":"https://id.example.test","clientId":"dsh-platform","clientSecretFile":"/secrets/oidc-client-secret","platformOrigin":"https://platform.example.test","siteDomain":"example.test"},
+  "members":[{"issuer":"https://id.example.test","subject":"REPLACE_WITH_AUTHORIZED_SUBJECT","owner":{"tenantId":"team","principalId":"alice"}}],
+  "host":"0.0.0.0",
+  "port":8080
+}
